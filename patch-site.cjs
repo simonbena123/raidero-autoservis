@@ -2,12 +2,12 @@ const fs=require('fs');
 const p='raidero-demo/index.html';
 let s=fs.readFileSync(p,'utf8');
 // Preserve original hero photo and the agreed Sunday hours.
-s=s.replace(/(\\.hero\\{[^}]*?url\\(')[^']+('\\))/s,"$1https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800&q=85$2");
-s=s.replace(/(<td>Nedeľa<\\/td><td>)(?:Neuvedené|Zatvorené)(<\\/td>)/,"$1Zatvorené$2");
+s=s.replace(/(\.hero\{[^}]*?url\(')[^']+('\))/s,"$1https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800&q=85$2");
+s=s.replace(/(<td>Nedeľa<\/td><td>)(?:Neuvedené|Zatvorené)(<\/td>)/,"$1Zatvorené$2");
 // Remove the redundant three-card strip below the hero.
-s=s.replace(/<div class="facts">[\\s\\S]*?<\\/div><\\/div>(?=<section id="sluzby">)/,'');
+s=s.replace(/<div class="facts">[\s\S]*?<\/div><\/div>(?=<section id="sluzby">)/,'');
 // Place hours/address directly before the gallery.
-const contact=s.match(/<section id="kontakt">[\\s\\S]*?<\\/section>/);
+const contact=s.match(/<section id="kontakt">[\s\S]*?<\/section>/);
 if(contact){s=s.replace(contact[0],'');s=s.replace('<section id="galeria"',contact[0]+'<section id="galeria"');}
 // Only remove the phone text from the address block. Keep existing call buttons.
 s=s.replace('<p class="muted">Tel.: +421 944 411 758</p>','');

@@ -15,27 +15,16 @@ document.addEventListener('DOMContentLoaded',function(){
  const marker=[...document.querySelectorAll('small,span,p,div')].find(e=>e.children.length===0&&norm(e.textContent).includes('ÚDAJE PODĽA VEREJNÉHO PROFILU'));
  if(marker){let el=marker;for(let i=0;i<5&&el.parentElement;i++){el=el.parentElement;const t=norm(el.textContent);if(t.includes('IVANKA PRI DUNAJI')&&t.includes('944 411 758')&&t.includes('08:00')){el.style.display='none';break;}}}
 
- // Keep the phone number next to the appointment call-to-action, not under the location card.
- const normPhone=t=>(t||'').replace(/[^\\d+]/g,'');
- const phone='0944 411 758';
- const appointment=[...document.querySelectorAll('h1,h2,h3,h4,h5,p,span,div,a,button')].filter(e=>e.children.length===0&&/DOHODNITE SI NÁVŠTEVU/i.test(e.textContent||'')).pop();
- if(appointment){
-   const host=appointment.closest('section')||appointment.parentElement?.parentElement||appointment.parentElement;
-   if(host&&!host.querySelector('[data-raidero-appointment-phone]')){
-     const link=document.createElement('a');
-     link.href='tel:+421944411758';link.textContent='+421 944 411 758';
-     link.setAttribute('data-raidero-appointment-phone','');
-     link.style.cssText='display:inline-block;margin-top:14px;color:inherit;font-size:1.15rem;font-weight:700;text-decoration:underline;text-underline-offset:4px';
-     appointment.insertAdjacentElement('afterend',link);
-   }
-   const location=[...document.querySelectorAll('h1,h2,h3,h4,h5,p,span,div')].find(e=>e.children.length===0&&/IVANKA PRI DUNAJI/i.test(e.textContent||''));
-   if(location){
-     const card=location.closest('.card,.info-card,.stat,.feature')||location.parentElement?.parentElement;
-     if(card&&card!==host){
-       [...card.querySelectorAll('a,p,span,div,strong,b')].filter(e=>e.children.length===0&&/944\\s*411\\s*758/.test(e.textContent||'')).forEach(e=>{if(e.parentElement&&e.parentElement.children.length===1&&e.parentElement!==card)e.parentElement.remove();else e.remove();});
-     }
+
+ // Remove phone number only from the address/location block.
+ const location=[...document.querySelectorAll('h1,h2,h3,h4,h5,p,span,div')].find(e=>e.children.length===0&&/IVANKA PRI DUNAJI/i.test(e.textContent||''));
+ if(location){
+   const card=location.closest('.card,.info-card,.stat,.feature')||location.parentElement?.parentElement;
+   if(card){
+     [...card.querySelectorAll('a,p,span,div,strong,b')].filter(e=>e.children.length===0&&/944\\s*411\\s*758/.test(e.textContent||'')).forEach(e=>{if(e.parentElement&&e.parentElement.children.length===1&&e.parentElement!==card)e.parentElement.remove();else e.remove();});
    }
  }
+
 });
 </script>`;
 s=s.replace('</body>',js+'</body>');

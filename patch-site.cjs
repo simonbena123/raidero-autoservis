@@ -1,0 +1,1 @@
+const fs=require('fs');const p='raidero-demo/index.html';let s=fs.readFileSync(p,'utf8');s=s.replace("url('images/IMG_9105.jpeg') center/cover","url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=2000&q=85') center/cover");s=s.replace('<td>Nedeľa</td><td>Neuvedené</td>','<td>Nedeľa</td><td>Zatvorené</td>');fs.writeFileSync(p,s);

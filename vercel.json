@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "buildCommand": "unzip -o raidero-demo-fotky.zip",
+  "outputDirectory": "raidero-demo",
+  "framework": null
+}

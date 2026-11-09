@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "buildCommand": "unzip -o raidero-demo-fotky.zip",
+  "buildCommand": "unzip -o raidero-demo-fotky.zip && node patch-site.cjs",
   "outputDirectory": "raidero-demo",
   "framework": null
 }

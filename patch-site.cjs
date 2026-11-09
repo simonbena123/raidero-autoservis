@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded',function(){
  // Keep the phone number next to the appointment call-to-action, not under the location card.
  const normPhone=t=>(t||'').replace(/[^\\d+]/g,'');
  const phone='0944 411 758';
- const appointment=[...document.querySelectorAll('h1,h2,h3,h4,h5,p,span,div,a,button')].filter(e=>e.children.length===0&&/DOHODNITE SI NÁVŠTEVU/i.test(e.textContent||''))[0];
+ const appointment=[...document.querySelectorAll('h1,h2,h3,h4,h5,p,span,div,a,button')].filter(e=>e.children.length===0&&/DOHODNITE SI NÁVŠTEVU/i.test(e.textContent||'')).pop();
  if(appointment){
    const host=appointment.closest('section')||appointment.parentElement?.parentElement||appointment.parentElement;
    if(host&&!host.querySelector('[data-raidero-appointment-phone]')){
